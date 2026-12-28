@@ -56,6 +56,10 @@ input,select{font:16px Figtree,sans-serif;min-height:44px;padding:0 12px;width:1
 .key{display:grid;gap:12px}.key ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.key li{padding:8px 14px;border-radius:6px}.key li b{margin-right:6px}
 #tab th{line-height:1.2;vertical-align:bottom}#tab td{white-space:nowrap}#tab td:first-child{white-space:normal;padding-left:32px;text-indent:-28px}#tab td span{width:28px;text-indent:0}#tab td,#tab th{padding-inline:5px}#tab td.h0,#tab td.h1,#tab td.h2{border-left:3px solid var(--bg);font-weight:600}
 @media(max-width:600px){#tab table{font-size:13px}#tab th{font-size:12px}#tab td,#tab th{padding:8px 4px}#tab td:first-child{padding-left:22px;text-indent:-20px}#tab td span{width:20px}}
+.q{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;padding:9px 5px;text-align:right;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}.q:hover{text-decoration-style:solid}.q:focus-visible{outline:3px solid var(--p);outline-offset:-3px}#tab td:not(:first-child){padding:0}
+dialog{border:0;border-radius:12px;padding:0;width:min(520px,calc(100vw - 32px));max-height:85vh;background:var(--bg);color:var(--ink);box-shadow:0 12px 48px #0006}dialog::backdrop{background:#2a0d1ca8}
+.mh{position:sticky;top:0;background:var(--beet);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mh p{font-size:17px;margin-top:4px}#mb{padding:20px;display:grid;gap:12px}#mb h3{margin-top:8px}#mb .bar{margin-top:0}#mb ol{margin:0;padding-left:20px;display:grid;gap:12px}
+.sum{display:block;background:var(--soft);padding:10px 12px;border-radius:6px;margin-top:6px;font-variant-numeric:tabular-nums}.tag{justify-self:start;background:var(--accent);color:#2a0d1c;font-weight:600;font-size:14px;padding:4px 10px;border-radius:6px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-fish" viewBox="0 0 100 100"><path d="M8 62C8 36 34 24 62 26c22 2 32 14 30 26-3 20-30 30-52 30C20 82 8 76 8 62z" fill="#d9583a"/><path d="M8 56C8 32 34 20 62 22c22 2 32 14 30 25-3 19-30 28-52 28C20 75 8 70 8 56z" fill="#ff8a66"/><path d="M28 36c10 8 11 22 4 34M46 28c13 11 14 30 5 45M65 26c12 11 13 27 5 41" fill="none" stroke="#ffd0bd" stroke-width="4" stroke-linecap="round"/></symbol>
@@ -94,7 +98,7 @@ input,select{font:16px Figtree,sans-serif;min-height:44px;padding:0 12px;width:1
 <p class="sm">Hover or tap a dot for its name. Foods with identical scores share a dot. The axes start at 40 and 64, not zero, so gaps look bigger than they are. AGEs and oxidation are combined in one score.</p>
 </div></section>
 <section class="band" id="list"><div class="in"><h2>The full list</h2>
-<p>Ranked within each group. The total gives nutrition and low AGE equal weight for every food, so you can compare totals across groups. Avocado and olives are fruits botanically, but they sit with the fats because that's how people use them. Scores for 22 of the fruits were added later, estimated by comparing them with the first eight.</p>
+<p><b>Tap any number to see how it was worked out.</b> Foods are ranked within each group. The total gives nutrition and low AGE equal weight for every food, so you can compare totals across groups. Avocado and olives are fruits botanically, but they sit with the fats because that's how people use them. Scores for 22 of the fruits were added later, estimated by comparing them with the first eight.</p>
 <div class="tools"><label for="q">Find a food<input id="q" type="search" placeholder="Try lentils" autocomplete="off"></label><label for="by">Sort by<select id="by"><option value="s">Total score</option><option value="y">Nutrition</option><option value="x">Low AGE and oxidation</option><option value="cool">Holds up best at high heat</option><option value="n">Name</option></select></label><label for="heatf">Cooking at high heat<select id="heatf"><option value="">All foods</option><option value="0">Holds up well</option><option value="1">Some loss</option><option value="2">Best kept gentle</option></select></label></div>
 <div class="key"><p><b>Can I cook it hot?</b> The last two columns show how much of its total score a food loses when it's cooked at medium heat, or at high, dry heat such as frying, roasting or grilling.</p><ul><li class="h0"><b>Under 6%</b> Holds up well</li><li class="h1"><b>6 to 15%</b> Some loss</li><li class="h2"><b>Over 15%</b> Best kept gentle</li></ul>
 <p class="sm">These are estimates based on each food's cooking category below, so similar foods share similar losses. They show a change in score, not a measured effect on your health. Research on AGEs in food is still unsettled, and an occasional grilled meal is a small part of a whole diet. Boil dried beans fully before roasting or frying them.</p></div>
@@ -125,6 +129,7 @@ input,select{font:16px Figtree,sans-serif;min-height:44px;padding:0 12px;width:1
 <div><h3>Why nuts and olive oil still look good</h3><p>People who eat them regularly tend to live longer and have less heart disease. AGEs are only one part of a food. Healthy fats, fiber and plant compounds matter too. Most of this evidence shows a link, not proof of cause.</p></div>
 </div></div></section>
 </main>
+<dialog id="math" aria-labelledby="mt"><div class="mh"><div><h2 id="mt" style="font-size:26px"></h2><p id="ms"></p></div><button id="mx">Close</button></div><div id="mb"></div></dialog>
 <script>{
 const $=i=>document.getElementById(i);
 const G={v:'Vegetables',f:'Fruits',e:'Grains and starches',p:'Protein sources',c:'Nuts, seeds and fats'};
@@ -172,9 +177,10 @@ const XM=Object.fromEntries(Object.entries(X).flatMap(([k,t])=>t.split(';').map(
 // Percent of the total score lost: the low AGE and oxidation score drops by 60% of the AGE change plus 25% of the oxidation change
 for(const f of F){const h=H.find(h=>h[0]===(XM[f.n]||C[f.g])),g=h[4];
 [f.med,f.hot]=[h[5],h[6]].map(t=>{const d=.6*(g[0]-t[0])+.25*(g[1]-t[1]);return Math.round((1-Math.sqrt((f.x-d)/f.x))*100)});f.cool=-f.hot}
-const lv=v=>v<6?0:v<=15?1:2,lost=v=>`<td class="h${lv(v)}">−${v}%</td>`;
+const lv=v=>v<6?0:v<=15?1:2,cell=(f,k)=>{const heat=k==='med'||k==='hot',v=heat?`−${f[k]}%`:k==='s'?`<b>${f.s}</b>`:f[k],l={y:'nutrition',x:'low AGE',s:'total',med:'medium heat',hot:'high heat'}[k];
+return`<td${heat?` class="h${lv(f[k])}"`:''}><button class="q" data-i="${F.indexOf(f)}" data-k="${k}" aria-label="${f.n}, ${l} ${heat?f[k]+'% lost':f[k]}. Show how it was worked out">${v}</button></td>`};
 function list(){const heat=$('heatf').value,q=$('q').value.trim().toLowerCase(),by=$('by').value;let n=0;
-const T2=b=>{const rank=new Map(Object.keys(G).flatMap(g=>F.filter(f=>f.g===g).map((f,i)=>[f,i+1])));return`<table><thead><tr><th scope="col">Food</th><th scope="col">Nutrition</th><th scope="col">Low AGE</th><th scope="col">Total</th><th scope="col">Medium heat</th><th scope="col">High heat</th></tr></thead><tbody>${b.map(f=>`<tr><td><span>${rank.get(f)}</span>${f.n}</td><td>${f.y}</td><td>${f.x}</td><td><b>${f.s}</b></td>${lost(f.med)}${lost(f.hot)}</tr>`).join('')}</tbody></table>`};
+const T2=b=>{const rank=new Map(Object.keys(G).flatMap(g=>F.filter(f=>f.g===g).map((f,i)=>[f,i+1])));return`<table><thead><tr><th scope="col">Food</th><th scope="col">Nutrition</th><th scope="col">Low AGE</th><th scope="col">Total</th><th scope="col">Medium heat</th><th scope="col">High heat</th></tr></thead><tbody>${b.map(f=>`<tr><td><span>${rank.get(f)}</span>${f.n}</td>${['y','x','s','med','hot'].map(k=>cell(f,k)).join('')}</tr>`).join('')}</tbody></table>`};
 const out=Object.fromEntries(Object.keys(G).map(g=>{const a=F.filter(f=>f.g===g),rank=new Map(a.map((f,i)=>[f,i+1]));
 const b=a.filter(f=>f.n.toLowerCase().includes(q)&&(heat===''||lv(f.hot)===+heat)).sort((x,y)=>by==='n'?x.n.localeCompare(y.n):y[by]-x[by]||rank.get(x)-rank.get(y));n+=b.length;
 return [g,b.length?`<div class="g-${g}"><h3><svg aria-hidden="true"><use href="#i-${{v:'broc',f:'berry',e:'rice',p:'tofu',c:'walnut'}[g]}"/></svg>${G[g]}</h3>${g==='e'&&b.length>8?`<div class="half">${T2(b.slice(0,Math.ceil(b.length/2)))}${T2(b.slice(Math.ceil(b.length/2)))}</div>`:T2(b)}</div>`:'']}));
@@ -184,6 +190,168 @@ $('rice').innerHTML=Array.from({length:90},(_,i)=>`<ellipse cx="${90+(i*47)%125}
 
 const shape=(g,x,y,r)=>({p:`<circle cx="${x}" cy="${y}" r="${r}"/>`,e:`<rect x="${x-r*.9}" y="${y-r*.9}" width="${r*1.8}" height="${r*1.8}"/>`,c:`<path d="M${x} ${y-r*1.25}L${x+r*1.25} ${y}L${x} ${y+r*1.25}L${x-r*1.25} ${y}z"/>`,v:`<path d="M${x} ${y-r*1.2}L${x+r*1.15} ${y+r*.9}L${x-r*1.15} ${y+r*.9}z"/>`,f:`<path d="M${x} ${y+r*1.2}L${x+r*1.15} ${y-r*.9}L${x-r*1.15} ${y-r*.9}z"/>`})[g];
 $('q').addEventListener('input',list);$('by').addEventListener('change',list);$('heatf').addEventListener('change',list);list();
+// Facts from the original guide: name | kcal per 100 g | protein g per 100 g | preparation | notable nutrients
+const E=Object.fromEntries(`Natto|211|19.4|Fermented, unheated|;
+Soybeans|172|18.2|Thoroughly boiled|;
+Mussels|172|23.8|Thoroughly steamed|;
+Tempeh|195|19.9|Steamed or simmered|;
+Salmon|206|22|Poached or steamed|;
+Rainbow trout|168|23.8|Poached or steamed|;
+Clams|148|25.6|Thoroughly steamed|;
+Firm tofu|144|17.3|Ready-to-eat or steamed|;
+Sardines|185|24.6|Steamed or canned in water|;
+Haddock|90|24|Poached or steamed|;
+Cod|105|23|Poached or steamed|;
+Edamame|121|11.9|Boiled or steamed|;
+Duck eggs|185|12.8|Boiled or poached until cooked|;
+Red lentils|116|9|Gently simmered|;
+Black lentils|116|9|Boiled or pressure cooked|;
+Chicken eggs|143|12.6|Boiled or poached until cooked|;
+Green lentils|116|9|Gently simmered|;
+Lupini beans|119|15.6|Commercially debittered, rinsed|;
+Chickpeas|164|8.9|Boiled or pressure cooked|;
+Black beans|132|8.9|Thoroughly boiled|;
+Pinto beans|143|9|Thoroughly boiled|;
+Adzuki beans|128|7.5|Boiled or pressure cooked|;
+Split peas|118|8.3|Simmered|;
+Skyr|63|11|Plain refrigerated|;
+Kidney beans|127|8.7|Soaked, vigorously boiled then simmered or canned|;
+Mung beans|105|7|Boiled|;
+Hummus|166|7.9|Fresh from cooked chickpeas|;
+Black-eyed peas|116|7.7|Boiled|;
+Cottage cheese|98|11.1|Plain refrigerated|;
+Greek yogurt|59|10.2|Plain refrigerated|;
+Fava beans|110|7.6|Thoroughly cooked, avoid with G6PD deficiency|;
+Pigeon peas|121|6.8|Boiled|;
+Butter beans|115|7.8|Thoroughly boiled or canned|;
+Silken tofu|55|5.3|Ready-to-eat or gently heated|;
+Whole wheat pasta|149|6|Boiled al dente|;
+Quinoa|120|4.4|Rinsed and simmered|;
+Black rice|145|3.5|Rice cooker|;
+Teff|101|3.9|Simmered|;
+Farro|125|4.5|Boiled|;
+Amaranth|102|3.8|Simmered|;
+Millet|119|3.5|Simmered|;
+Wild rice|101|4|Simmered|;
+Buckwheat|92|3.4|Unroasted groats, boiled|;
+Rye berries|123|4|Soaked and boiled|;
+Red rice|130|3|Rice cooker|;
+Sorghum|119|3.5|Soaked and boiled|;
+Steel-cut oats|71|2.5|Gently simmered|;
+Bulgur|83|3.1|Simmered|;
+Rolled oats|71|2.5|Cooked or ready-to-eat refrigerated overnight oats|;
+Corn kernels|96|3.4|Steamed|;
+Hulled barley|123|2.3|Boiled or pressure cooked|;
+Brown rice|123|2.7|Rice cooker or boiled|;
+Chestnuts|131|2|Boiled, peeled|;
+Dates|282|2.5|Whole, unsweetened, moderate portions|;
+Sweet potato|76|1.4|Steamed or boiled|;
+Potato|87|1.9|Boiled or steamed, discard green parts|;
+Yam|116|1.5|Thoroughly cooked|;
+Taro|142|0.5|Thoroughly cooked, never raw|;
+Plantain|116|0.8|Boiled|;
+Breadfruit|103|1|Steamed or boiled|;
+White rice|130|2.7|Rice cooker or steamed|;
+Banana|89|1.1|Ripe raw|;
+Polenta|70|1.5|Simmered|;
+Cassava|112|1.4|Commercial sweet cassava, peeled and thoroughly cooked, never raw|;
+Hemp hearts|553|31.6|Fresh unroasted, refrigerated|;
+Pumpkin seeds|559|30.2|Fresh unroasted|;
+Hemp seed butter|560|30|Fresh, refrigerated|;
+Peanuts|567|25.8|Food-safe unroasted or lightly roasted|;
+Pumpkin seed butter|570|29|Fresh natural|;
+Watermelon seed kernels|557|28|Food-safe shelled, unroasted|;
+Peanut butter|588|25|Freshly ground gently roasted or fresh natural jarred|;
+Pistachios|560|20.2|Fresh unroasted|;
+Almond butter|614|21|Fresh natural, no added sugar|;
+Pistachio butter|570|20|Fresh natural|;
+Sunflower seeds|584|20.8|Fresh unroasted|;
+Cashews|553|18.2|Commercially shelled, unroasted|;
+Sesame seeds|573|17.7|Fresh, ground if desired|;
+Almonds|579|21.2|Fresh unroasted|;
+Tahini|595|17|Fresh unroasted or lightly roasted|;
+Cashew butter|587|17.6|Fresh natural|;
+Sunflower seed butter|617|17.3|Fresh natural|;
+Hazelnut butter|630|15|Unsweetened|;
+Hazelnuts|628|15|Fresh unroasted|;
+Walnut butter|650|15|Fresh, refrigerated|;
+Walnuts|654|15.2|Unroasted, refrigerated|;
+Pine nuts|673|13.7|Fresh unroasted, refrigerated|;
+Macadamias|718|7.9|Fresh unroasted|;
+Pecans|691|9.2|Fresh unroasted|;
+Avocado|160|2|Fresh ripe|;
+Coconut flesh|354|3.3|Fresh raw, moderate portions, high saturated fat|;
+Tiger nuts|480|5|Food-safe, soaked refrigerated if desired|;
+Olives|145|1|Cured, moderate sodium|;
+Extra virgin olive oil|884|0|Fresh, unheated, modest amounts|;
+Avocado oil|884|0|Fresh, unheated, modest amounts|;
+Moringa leaves|||Young leaves raw or steamed|A, C, calcium;
+Watercress|||Cultivated, washed raw|K, C, A;
+Spinach|||Raw or briefly steamed|K, folate, magnesium;
+Beet greens|||Young leaves raw or steamed|K, A, magnesium;
+Kale|||Raw or steamed|K, C, A;
+Tatsoi|||Raw or steamed|K, C, calcium;
+Broccoli|||Raw or steamed|C, K, folate;
+Broccoli rabe|||Steamed|K, C, folate;
+Bok choy|||Raw or steamed|Calcium, C, K;
+Napa cabbage|||Raw or steamed|C, K, folate;
+Pea shoots|||Raw leafy shoots or steamed|C, K, folate;
+Chinese broccoli|||Steamed|K, C, calcium;
+Turnip greens|||Young leaves raw or steamed|K, A, folate;
+Garden cress|||Fresh raw|C, K, A;
+Broccoli microgreens|||Fresh hygienically grown|C, glucosinolates;
+Oysters|||Thoroughly steamed|Zinc, B12;
+Amaranth leaves|||Steamed or boiled|Calcium, K, A;
+Choy sum|||Raw or steamed|C, K, folate;
+Arugula|||Fresh raw|K, folate, nitrates;
+Dandelion greens|||Raw or steamed|K, A, calcium;
+Green peas|||Young fresh peas raw or steamed|C, folate, protein;
+Mache|||Fresh raw|A, C, folate;
+Water spinach|||Thoroughly cooked|A, C, iron;
+Mustard greens|||Raw or steamed|K, C, A;
+Collard greens|||Raw or steamed|K, calcium;
+Asparagus|||Raw or steamed|K, folate;
+Swiss chard|||Steamed or boiled|K, magnesium;
+Brussels sprouts|||Raw shaved or steamed|C, K;
+Sugar snap peas|||Fresh raw|C, K;
+Romaine lettuce|||Fresh raw|K, folate;
+Oyster mushrooms|||Steamed or simmered|Niacin, potassium;
+Cauliflower|||Raw or steamed|C, folate;
+Red cabbage|||Raw or fermented|C, K, anthocyanins;
+Red bell pepper|||Fresh raw|C, carotenoids;
+Parsley|||Fresh raw|K, C;
+Chia seeds|||Hydrated whole seeds|ALA, calcium, fiber;
+Flaxseeds|||Freshly ground|ALA, lignans;
+Nutritional yeast|||Added after cooking|B vitamins, B12 if fortified;
+Beetroot|||Raw grated or steamed|Folate, nitrates;
+Guava|||Fresh ripe|C, fiber;
+Kiwi|||Fresh ripe|C, K;
+Carrot|||Raw or steamed with fat|Beta-carotene;
+Brazil nuts|||Unroasted, small portions|Selenium;
+Strawberries|||Fresh or frozen|C, folate;
+Blackberries|||Fresh or frozen|C, K, fiber;
+Daikon|||Raw or quick-pickled|C, glucosinolates;
+Blueberries|||Fresh or frozen|Anthocyanins;
+Durian|||Fresh or unsweetened frozen|Potassium, B vitamins;
+Cacao nibs|||Food-safe minimally roasted|Magnesium, polyphenols;
+Dark chocolate|||High-flavanol, minimally sweetened, tested for metals|Copper, magnesium, flavanols`.split(';\n').map(r=>{const [n,k,p,prep,nut]=r.split('|');return[n,{k:+k,p:+p,prep,nut}]}));
+const r1=v=>(Math.round(v*100)/100).toString();
+function explain(f,k){const e=E[f.n],a=F.filter(x=>x.g===f.g),h=H.find(h=>h[0]===(XM[f.n]||C[f.g]));
+const wt=i=>`<h3>What it was judged on</h3>${W[i][1].map(x=>bar(x[0],x[1],'%',60)).join('')}`;
+const est=`<p class="tag">Estimated, not calculated</p><p>This score is a judgment out of 100, using the weights below. No separate points were recorded for each part, so there's no sum to show.</p>`;
+const near=key=>{const o=a.filter(x=>E[x.n]).sort((x,y)=>Math.abs(x[key]-f[key])-Math.abs(y[key]-f[key]))[0];return`<p>This fruit was added later. Its score was set by comparing it with the original eight fruits. The closest is ${o.n}, at ${o[key]}.</p>`};
+if(k==='y')return[`Nutrition: ${f.y}`,est+(e?'':near('y'))+wt(0)+(e&&e.k?`<h3>What the guide lists</h3><p>About ${e.k} calories and ${e.p} g of protein per 100 g.</p><p class="sum">${e.p} ÷ ${e.k} × 100 = <b>${(e.p/e.k*100).toFixed(1)} g</b> protein per 100 calories</p>`:e&&e.nut?`<h3>What the guide lists</h3><p>Notable for: ${e.nut}.</p>`:'')];
+if(k==='x')return[`Low AGE and oxidation: ${f.x}`,est+(e?`<p>It assumes this preparation: <b>${e.prep.charAt(0).toLowerCase()+e.prep.slice(1)}</b>.</p>`:near('x'))+wt(1)+`<p>Tap the medium or high heat number for this food to see how hotter cooking changes the score.</p>`];
+if(k==='s')return[`Total: ${f.s}`,`<p class="tag">Calculated</p><p>The two scores are multiplied, then square-rooted. That gives them equal weight.</p><p class="sum">√(${f.y} × ${f.x}) = √${f.y*f.x} = <b>${f.s}</b></p><p>The two scores going in are estimates, so the total is one too.</p>`];
+const hi=k==='hot',t=h[hi?6:5],q=h[4],da=q[0]-t[0],dx=q[1]-t[1],d=.6*da+.25*dx,x=f.x-d,s0=Math.sqrt(f.y*f.x),s1=Math.sqrt(f.y*x);
+return[`${hi?'High':'Medium'} heat: −${f[k]}%`,`<p class="tag">Calculated from estimates</p><p>${f.n} uses the cooking scores for <b>${h[1].toLowerCase()}</b>.</p><ol>
+<li>From gentle to ${hi?'hot and dry':'medium'}, low AGE goes from ${q[0]} to ${t[0]} (down ${da}) and low oxidation from ${q[1]} to ${t[1]} (down ${dx}).</li>
+<li>Apply the weights:<span class="sum">0.60 × ${da} + 0.25 × ${dx} = <b>${r1(d)}</b></span></li>
+<li>Take that off the low AGE and oxidation score:<span class="sum">${f.x} − ${r1(d)} = <b>${r1(x)}</b></span></li>
+<li>Work out the new total:<span class="sum">√(${f.y} × ${r1(x)}) = <b>${s1.toFixed(1)}</b></span></li>
+<li>Compare it with the usual total of ${s0.toFixed(1)}:<span class="sum">(${s0.toFixed(1)} − ${s1.toFixed(1)}) ÷ ${s0.toFixed(1)} = <b>${f[k]}% lost</b></span></li></ol><p>The cooking scores are estimates rounded to the nearest 5. Nutrition is kept the same, although long or hot cooking can also reduce some vitamins.</p>`]}
+$('tab').addEventListener('click',ev=>{const b=ev.target.closest('.q');if(!b)return;const f=F[b.dataset.i],[t,c]=explain(f,b.dataset.k);$('mt').textContent=f.n;$('ms').textContent=t;$('mb').innerHTML=c;$('math').showModal();$('math').scrollTop=0});
+$('mx').addEventListener('click',()=>$('math').close());$('math').addEventListener('click',ev=>{if(ev.target===$('math'))$('math').close()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,by:$('by').value,heat:$('heatf').value}));hot?.ready?.(d=>{if(d?.q!=null){$('q').value=d.q;$('by').value=d.by||'s';$('heatf').value=d.heat||'';list()}});
 let sel='all',cur=null,P=[];
 const on=f=>sel==='all'||f.g===sel;
